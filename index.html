@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d6e63">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="سجل سيريالات الأجهزة — IMEI وملاحظات وحالة لكل جهاز.">
+<title>تسجيل سيريالات الأجهزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f5;
+    --surface:#ffffff;
+    --ink:#12211f;
+    --ink-soft:#5b6b68;
+    --ink-faint:#8b9a97;
+    --line:#e3e8e6;
+    --brand:#0d6e63;
+    --brand-deep:#095049;
+    --brand-wash:#e6f2f0;
+    --ok:#1a7f4b;
+    --ok-wash:#e6f5ec;
+    --sold:#8a5a12;
+    --sold-wash:#fbf1e0;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,42,38,.05), 0 8px 20px -14px rgba(16,42,38,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI","SF Arabic",Tahoma,"Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(160deg,var(--brand) 0%,var(--brand-deep) 100%);
+    color:#fff;
+    padding:calc(18px + env(safe-area-inset-top)) 16px 20px;
+    border-radius:0 0 26px 26px;
+    box-shadow:0 10px 30px -22px rgba(9,80,73,.9);
+  }
+  .head-inner{max-width:560px;margin:0 auto;display:flex;align-items:flex-start;gap:12px}
+  .head-icon{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+    background:rgba(255,255,255,.14);
+    display:grid;place-items:center;margin-top:2px;
+  }
+  .head-icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  h1{font-size:20px;line-height:1.35;margin:0;font-weight:700;letter-spacing:-.2px}
+  .sub{margin:3px 0 0;font-size:13px;color:rgba(255,255,255,.78);font-weight:500}
+  .stats{display:flex;gap:8px;margin:14px 0 0}
+  .stat{
+    flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);
+    border-radius:13px;padding:8px 10px;text-align:center;
+  }
+  .stat b{display:block;font-size:18px;font-weight:700;line-height:1.25}
+  .stat span{font-size:11.5px;color:rgba(255,255,255,.75);font-weight:500}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:20;
+    padding:12px 0 10px;margin-top:-6px;
+    background:linear-gradient(to bottom,var(--bg) 62%,rgba(244,246,245,.86));
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  }
+  .search{display:flex;gap:8px;align-items:stretch}
+  .field{
+    position:relative;display:flex;align-items:center;flex:1;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:15px;
+    box-shadow:var(--shadow);
+  }
+  .field svg{
+    position:absolute;inset-inline-start:13px;width:18px;height:18px;
+    stroke:var(--ink-faint);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none;
+  }
+  #q{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    padding:13px 38px 13px 38px;font:inherit;font-size:15.5px;color:var(--ink);
+    border-radius:15px;
+  }
+  #q::placeholder{color:var(--ink-faint)}
+  .field:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-wash)}
+  .go{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;
+    border:0;border-radius:15px;padding:0 16px;min-height:50px;
+    background:var(--brand);color:#fff;font:inherit;font-size:14.5px;font-weight:700;
+    cursor:pointer;box-shadow:0 6px 16px -10px rgba(9,80,73,.9);
+    transition:background .15s;
+  }
+  .go svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+  .go:active{background:var(--brand-deep)}
+  .clear{
+    position:absolute;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;
+    border:0;background:var(--bg);color:var(--ink-soft);display:none;place-items:center;
+    font-size:16px;line-height:1;cursor:pointer;
+  }
+  .clear.show{display:grid}
+  .chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;
+    cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;
+  }
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  /* ---------- list ---------- */
+  .list{display:flex;flex-direction:column;gap:18px;margin-top:10px}
+  .card{
+    position:relative;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:18px 18px 14px;box-shadow:var(--shadow);
+    border-inline-start:5px solid var(--line);
+  }
+  .card.stock{border-inline-start-color:#2f9e63}
+  .card.sold{border-inline-start-color:#d2a24a}
+
+  .imei-v{
+    display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:24px;font-weight:700;letter-spacing:1.4px;direction:ltr;text-align:right;
+    color:var(--ink);line-height:1.25;overflow-wrap:anywhere;
+  }
+  .imei-v.missing{font-family:inherit;font-size:15px;font-weight:600;color:var(--ink-faint);letter-spacing:0;direction:rtl}
+  .imei-k{display:block;font-size:10px;font-weight:700;color:var(--ink-faint);letter-spacing:1.6px;margin-bottom:2px}
+
+  .card-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .model{font-weight:700;font-size:15px;line-height:1.4;letter-spacing:-.2px;color:var(--ink-soft)}
+  .model-code{display:inline-block;font-size:12px;font-weight:600;color:var(--ink-faint);letter-spacing:.3px;margin-inline-start:7px}
+  .pill{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+  .pill.stock{background:var(--ok-wash);color:var(--ok)}
+  .pill.sold{background:var(--sold-wash);color:var(--sold)}
+  .pill.other{background:var(--brand-wash);color:var(--brand)}
+
+  .note{
+    margin:12px 0 0;padding:11px 13px;background:#f7f9f8;border-radius:12px;
+    font-size:14.5px;line-height:1.7;color:#2b3f3b;white-space:pre-wrap;overflow-wrap:anywhere;
+    unicode-bidi:plaintext;text-align:start;
+  }
+  .note.empty{color:var(--ink-faint);font-size:13.5px;background:transparent;padding:4px 0 0}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:11.5px;color:var(--ink-faint)}
+  .dev-name{font-weight:600;color:var(--ink-soft)}
+  .copy{
+    border:1px solid #dbe3e1;background:var(--surface);color:var(--brand);
+    border-radius:10px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .copy:active{background:var(--brand-wash);border-color:var(--brand)}
+
+  /* ---------- states ---------- */
+  .state{
+    text-align:center;padding:48px 22px;background:var(--surface);border:1px dashed var(--line);
+    border-radius:var(--radius);margin-top:14px;
+  }
+  .state svg{width:46px;height:46px;stroke:#b9c6c3;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+  .state h2{margin:0 0 6px;font-size:16.5px;font-weight:700}
+  .state p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .state code{
+    font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--bg);
+    padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block;
+  }
+  .toast{
+    position:fixed;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom));
+    margin:0 auto;width:max-content;max-width:80%;
+    background:#12211f;color:#fff;font-size:13.5px;font-weight:600;
+    padding:10px 18px;border-radius:999px;box-shadow:0 12px 28px -12px rgba(0,0,0,.5);
+    opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  footer{text-align:center;font-size:11.5px;color:var(--ink-faint);padding:22px 0 0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="head-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg>
+    </div>
+    <div>
+      <h1>تسجيل سيريالات الأجهزة</h1>
+      <p class="sub">الأجهزة اللي جت من غير كرتونة</p>
+    </div>
+  </div>
+  <div class="head-inner">
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>إجمالي الأجهزة</span></div>
+      <div class="stat"><b id="statStock">0</b><span>في المخزون</span></div>
+      <div class="stat"><b id="statSold">0</b><span>تم البيع</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <form class="search" id="searchForm" role="search">
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false"
+               placeholder="ابحث برقم IMEI" aria-label="ابحث برقم IMEI">
+        <button class="clear" id="clearBtn" type="button" aria-label="مسح البحث">×</button>
+      </div>
+      <button class="go" type="submit" aria-label="بحث">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <span>بحث</span>
+      </button>
+    </form>
+    <div class="chips" role="group" aria-label="فلترة بالحالة">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+      <button class="chip" type="button" data-filter="in_stock" aria-pressed="false">في المخزون</button>
+      <button class="chip" type="button" data-filter="sold" aria-pressed="false">تم البيع</button>
+    </div>
+  </div>
+
+  <section id="list" class="list" aria-live="polite"></section>
+  <div id="state"></div>
+
+  <footer>الأجهزة بتتقرأ من ملف <code style="direction:ltr;display:inline-block">data.json</code></footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATUS = {
+    in_stock: { label: "في المخزون", cls: "stock" },
+    sold:     { label: "تم البيع",  cls: "sold"  }
+  };
+
+  var listEl  = document.getElementById("list");
+  var stateEl = document.getElementById("state");
+  var qEl     = document.getElementById("q");
+  var clearEl = document.getElementById("clearBtn");
+  var toastEl = document.getElementById("toast");
+  var devices = [];
+  var filter  = "all";
+  var toastTimer = null;
+
+  /* ---------- helpers ---------- */
+
+  function toLatinDigits(s) {
+    return String(s == null ? "" : s).replace(/[\u0660-\u0669]/g, function (d) {
+      return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48);
+    }).replace(/[\u06F0-\u06F9]/g, function (d) {
+      return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48);
+    });
+  }
+
+  function normalize(s) {
+    return toLatinDigits(s)
+      .toLowerCase()
+      .replace(/[\s\u200e\u200f\u00a0\-_.:،,\/\\()]/g, "");
+  }
+
+  function statusOf(d) {
+    var key = String(d.status || "").trim().toLowerCase();
+    if (STATUS[key]) return { key: key, label: STATUS[key].label, cls: STATUS[key].cls };
+    if (key === "available" || key === "متاح" || key === "متوفر") return { key: "in_stock", label: "في المخزون", cls: "stock" };
+    if (key === "sold_out" || key === "مباع" || key === "تم البيع") return { key: "sold", label: "تم البيع", cls: "sold" };
+    if (!key) return { key: "in_stock", label: "في المخزون", cls: "stock" };
+    return { key: key, label: String(d.status), cls: "other" };
+  }
+
+  var AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  function formatDate(v) {
+    if (!v) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(toLatinDigits(v));
+    if (m) {
+      var d = +m[3], mo = +m[2] - 1, y = m[1];
+      if (mo >= 0 && mo < 12) return d + " " + AR_MONTHS[mo] + " " + y;
+    }
+    return String(v);
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1500);
+  }
+
+  function copyText(value) {
+    var done = function () { toast("تم النسخ"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = value;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("مش قادر أنسخ"); }
+      document.body.removeChild(t);
+    }
+  }
+
+  /* ---------- rendering ---------- */
+
+  function card(d) {
+    var st = statusOf(d);
+    var imeiVal = d.imei ? String(d.imei) : "";
+    var c = el("article", "card " + st.cls);
+
+    c.appendChild(el("span", "imei-k", "IMEI"));
+    c.appendChild(el("span", "imei-v" + (imeiVal ? "" : " missing"), imeiVal || "غير مسجل"));
+
+    var sub = el("div", "card-sub");
+    var modelWrap = el("div");
+    modelWrap.appendChild(el("span", "model", d.model || "—"));
+    if (d.model_code) modelWrap.appendChild(el("span", "model-code", d.model_code));
+    sub.appendChild(modelWrap);
+    sub.appendChild(el("span", "pill " + st.cls, st.label));
+    c.appendChild(sub);
+
+    if (d.note) {
+      c.appendChild(el("p", "note", d.note));
+    } else {
+      c.appendChild(el("p", "note empty", "مفيش ملاحظات على الجهاز ده"));
+    }
+
+    var meta = el("div", "meta");
+    var dateTxt = formatDate(d.added);
+    var left = el("span");
+    left.appendChild(el("span", null, dateTxt ? "أُضيف في " + dateTxt : ""));
+    if (d.device_name) {
+      left.appendChild(document.createTextNode(" · "));
+      left.appendChild(el("span", "dev-name", d.device_name));
+    }
+    meta.appendChild(left);
+    if (imeiVal) {
+      var b = el("button", "copy", "نسخ IMEI");
+      b.type = "button";
+      b.setAttribute("aria-label", "نسخ رقم IMEI");
+      b.addEventListener("click", function () { copyText(imeiVal); });
+      meta.appendChild(b);
+    }
+    c.appendChild(meta);
+
+    return c;
+  }
+
+  function stateBox(icon, title, html) {
+    var box = el("div", "state");
+    box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg>' +
+                    '<h2>' + title + '</h2><p>' + html + '</p>';
+    return box;
+  }
+
+  function matches(d) {
+    if (filter !== "all" && statusOf(d).key !== filter) return false;
+    var q = normalize(qEl.value);
+    if (!q) return true;
+    return normalize(d.imei).indexOf(q) !== -1 ||
+           normalize(d.note).indexOf(q) !== -1 ||
+           normalize(d.model).indexOf(q) !== -1 ||
+           normalize(d.model_code).indexOf(q) !== -1 ||
+           normalize(d.device_name).indexOf(q) !== -1 ||
+           normalize(d.id).indexOf(q) !== -1;
+  }
+
+  function render() {
+    listEl.textContent = "";
+    stateEl.textContent = "";
+
+    if (!devices.length) {
+      stateEl.appendChild(stateBox(
+        '<rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.6 18.4h2.8"/><path d="M9.5 6.5h5"/><path d="M9.5 10h5"/>',
+        "مفيش أجهزة مسجلة لسه",
+        'أول ما نضيف جهاز في <code>data.json</code> هيتعرض هنا على طول: رقم IMEI والموديل والملاحظات.'
+      ));
+    } else {
+      var shown = devices.filter(matches);
+      if (!shown.length) {
+        stateEl.appendChild(stateBox(
+          '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>',
+          "مفيش نتائج مطابقة",
+          "جرّب رقم IMEI تاني، أو اختار «الكل»."
+        ));
+      } else {
+        var frag = document.createDocumentFragment();
+        shown.forEach(function (d) { frag.appendChild(card(d)); });
+        listEl.appendChild(frag);
+      }
+    }
+
+    var total = devices.length;
+    var stock = devices.filter(function (d) { return statusOf(d).key === "in_stock"; }).length;
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statStock").textContent = stock;
+    document.getElementById("statSold").textContent = total - stock;
+  }
+
+  /* ---------- events ---------- */
+
+  document.getElementById("searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    qEl.blur();
+    render();
+    var n = devices.filter(matches).length;
+    toast(devices.length ? (n ? "لقيت " + n + " جهاز" : "مفيش جهاز بالرقم ده") : "مفيش أجهزة مسجلة لسه");
+  });
+  qEl.addEventListener("input", function () {
+    clearEl.classList.toggle("show", !!qEl.value);
+    render();
+  });
+  clearEl.addEventListener("click", function () {
+    qEl.value = "";
+    clearEl.classList.remove("show");
+    qEl.focus();
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
+    chip.addEventListener("click", function () {
+      filter = chip.getAttribute("data-filter");
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
+      render();
+    });
+  });
+
+  /* ---------- load data ---------- */
+
+  fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (data) {
+      devices = (data && Array.isArray(data.devices)) ? data.devices : [];
+      devices.sort(function (a, b) {
+        return String(b.added || "").localeCompare(String(a.added || ""));
+      });
+      render();
+    })
+    .catch(function (err) {
+      stateEl.textContent = "";
+      stateEl.appendChild(stateBox(
+        '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.2v.1"/>',
+        "مش قادر أقرا ملف البيانات",
+        'اتأكد إن <code>data.json</code> موجود جنب الصفحة وإنه JSON سليم.'
+      ));
+      if (window.console) console.error("data.json:", err);
+    });
+})();
+</script>
+</body>
+</html>
