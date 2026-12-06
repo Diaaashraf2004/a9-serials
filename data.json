@@ -82,6 +82,15 @@
       "note": "خروج نهائي، بطارية 11%",
       "added": "2026-12-06",
       "status": "in_stock"
+    },
+    {
+      "id": "A9P-011",
+      "imei": "353716939074849",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خارج خروج نهائي، بطارية 33%",
+      "added": "2026-12-06",
+      "status": "in_stock"
     }
   ]
 }
