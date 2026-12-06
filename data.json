@@ -115,6 +115,122 @@
       "imei": "353716938805334",
       "model": "Galaxy Tab A9+ 5G",
       "model_code": "SM-X216B",
+  "updated": "2026-12-06",
+  "devices": [
+    {
+      "id": "A9P-001",
+      "imei": "353716938803354",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "device_name": "A.N.TOOL",
+      "note": "أندرويد 16، خروج نهائي من المنظومة، بطارية 15%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-002",
+      "imei": "353716937827255",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "بطارية 30%، خارج خروج نهائي",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-003",
+      "imei": "353716938873878",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خارج خروج نهائي، أندرويد 16، البطارية 42%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-004",
+      "imei": "353716939198689",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "بطارية 32%، خارج خروج نهائي",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-005",
+      "imei": "353716934767207",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خارج خروج نهائي، أندرويد 16، بطارية 16%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-006",
+      "imei": "353716938874595",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "البطارية 84%، خارج خروج نهائي",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-008",
+      "imei": "353716939078923",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خارج خروج نهائي، بطارية 39%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-009",
+      "imei": "353716938801416",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "بطارية ٢٨ في المية، خروج نهائي",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-010",
+      "imei": "353716937831364",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خروج نهائي، بطارية 11%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-011",
+      "imei": "353716939074849",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خارج خروج نهائي، بطارية 33%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-012",
+      "imei": "353716939078741",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "خارج خروج نهائي، البطارية 32%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-013",
+      "imei": "353716930992346",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "أندرويد 14، خارج خروج نهائي، بطارية 24%",
+      "added": "2026-12-06",
+      "status": "in_stock"
+    },
+    {
+      "id": "A9P-014",
+      "imei": "353716938805334",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
       "note": "أندرويد 16، بطارية 23%، خروج نهائي",
       "added": "2026-12-06",
       "status": "in_stock"
@@ -154,6 +270,15 @@
       "note": "خارج خروج نهائي، بطارية 29%",
       "added": "2026-12-06",
       "status": "in_stock"
+    },
+    {
+      "id": "A9P-019",
+      "imei": "353716939275586",
+      "model": "Galaxy Tab A9+ 5G",
+      "model_code": "SM-X216B",
+      "note": "تم شراؤه النهارده، معاه الجراب والقلم، سعره 6550 جنيه، بطارية 22%، خارج خروج نهائي",
+      "added": "2026-12-06",
+      "status": "in_stock"
     }
   ]
-}
+    }
